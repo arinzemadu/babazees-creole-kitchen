@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BABA ZEE'S • Creole Kitchen</title>
+  <meta name="description" content="BABA ZEE'S Creole Kitchen – Seafood boils, Po' Boys, desserts & more. Open Thu–Sun, 6pm–12am. Reserve via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#0b0b0b; --ink:#ffffff; --muted:#d7d7d7; --gold:#d4a94d; --gold-2:#e9c46a; --card:#111111; --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35); --danger:#ff7070; }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;}
+    a{color:inherit}
+    .wrap{max-width:1100px;margin-inline:auto;padding:clamp(16px,4vw,48px);}
+
+    header{position:relative;border:2px solid transparent;border-radius:var(--radius);
+      background:linear-gradient(var(--card),var(--card)) padding-box,
+                 linear-gradient(135deg,var(--gold),var(--gold-2)) border-box;
+      padding:0;box-shadow:var(--shadow);overflow:hidden;}
+    .brandbar{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 28px 18px}
+    .brand{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
+    .brand h1{font-family:Anton, Impact, sans-serif;letter-spacing:.03em;margin:0;font-size:clamp(42px,9vw,84px);}
+    .brand .tag{font-family:"Dancing Script", cursive;font-size:clamp(20px,5vw,42px);margin-top:-6px}
+    .hours{text-align:right;font-weight:600}
+    .hours small{display:block;color:var(--muted);font-weight:400}
+    .banner{width:100%;height:min(42vh,420px);object-fit:cover;display:block}
+
+    section{margin-top:32px}
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 12;background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .accent{background:linear-gradient(180deg, rgba(212,169,77,.18), rgba(233,196,106,.08));}
+    h2{font-family:Anton, Impact, sans-serif;letter-spacing:.02em;font-size:32px;margin:0 0 12px}
+    h3{font-size:18px;margin:20px 0 8px;color:var(--gold);font-weight:700}
+    p{margin:0 0 10px;color:#f0f0f0}
+
+    @media (min-width:780px){
+      .card.span-6{grid-column:span 6}
+      .card.span-4{grid-column:span 4}
+    }
+
+    footer{margin:40px 0 10px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#221a00;text-decoration:none;font-weight:800;box-shadow:var(--shadow)}
+    .btn.outline{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(212,169,77,.15);border:1px solid rgba(212,169,77,.35);}
+
+    /* Menu (built dynamically) */
+    .menu{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .menu-card{grid-column:span 12;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+    .menu-head{display:grid;grid-template-columns:56px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;}
+    .thumb{width:56px;height:56px;border-radius:12px;object-fit:cover}
+    .title{font-weight:700}
+    .price{font-weight:800;color:var(--gold);min-width:72px;text-align:right}
+    .toggle{opacity:.9;font-weight:800}
+    .menu-card.open .toggle{transform:rotate(180deg)}
+    .menu-body{display:none;border-top:1px dashed rgba(255,255,255,.08);padding:10px 12px 14px}
+    .menu-card.open .menu-body{display:block}
+    .menu-body .main-image{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+    .menu-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .add{background:transparent;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+    .add[disabled]{opacity:.45;cursor:not-allowed}
+
+    /* Floating Cart */
+    .cart-fab{position:fixed; right:18px; bottom:18px; z-index:1000; background:linear-gradient(135deg,var(--gold),var(--gold-2)); color:#221a00; border:none; border-radius:999px; box-shadow:var(--shadow); padding:12px 16px; font-weight:900; cursor:pointer; display:flex; align-items:center; gap:10px;}
+    .cart-badge{background:#221a00;color:#fff;border-radius:999px;padding:2px 8px;font-size:.85rem}
+    .drawer{position:fixed; right:18px; bottom:82px; width:min(420px,calc(100vw - 36px)); max-height:min(70vh,640px); background:var(--card); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; display:none; z-index:999; border:1px solid rgba(255,255,255,.08);}
+    .drawer.open{display:flex;flex-direction:column}
+    .drawer header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .drawer h4{margin:0;font-size:18px}
+    .drawer .list{padding:8px 12px;overflow:auto}
+    .row{display:grid;grid-template-columns:1fr 74px 84px 28px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px dashed rgba(255,255,255,.08)}
+    .row:last-child{border-bottom:none}
+    .qty{display:flex;align-items:center;gap:6px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:900;cursor:pointer}
+    .row .remove{cursor:pointer;border:none;background:transparent;color:var(--danger);font-weight:900}
+    .drawer .empty{padding:20px;color:var(--muted)}
+    .drawer footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+    .totals{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .pay-note{color:var(--muted);font-size:.9rem;margin-top:8px}
+    #paypal-button-container{margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="banner" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1600&auto=format&fit=crop" alt="Creole seafood spread banner">
+      <div class="brandbar">
+        <div class="brand">
+          <h1>BABA ZEE'S</h1>
+          <div class="tag">Creole Kitchen</div>
+        </div>
+        <div class="hours" aria-label="Opening hours">
+          Open Thu – Sun
+          <small>6pm – 12am</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="cards">
+      <div class="card span-6 accent">
+        <h2>Reservation</h2>
+        <p>Reserve your slot <strong>24 hours in advance</strong> via WhatsApp.</p>
+        <p class="note">Collection times: 6pm – 12am</p>
+        <div class="cta" style="margin-top:12px">
+          <a class="btn" href="https://wa.me/447840235463" target="_blank" rel="noopener">Text WhatsApp: 07840 235463</a>
+          <span class="pill">London, N17</span>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>Ingredients</h2>
+        <p>Seafood Boils come with shrimp, potato, sweet potato, boiled eggs and sweetcorn in Cajun and garlic sauce.</p>
+        <p>All Po' Boys are served with salad and sauces.</p>
+        <p class="note">Sauces: Tomato Ketchup, Hot Sauce, or Mayonnaise. Please specify your sauces when you place your order.</p>
+      </div>
+    </section>
+
+    <section class="card accent" style="margin-top:16px">
+      <h2>Account & Delivery</h2>
+
+      <div id="google-area">
+        <div id="g_id_onload"
+             data-client_id="522760455991-76u7piroqj6k6hh13m67k48apoeddaoo.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="onGoogleSignIn"
+             data-auto_select="false">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="pill"
+             data-theme="outline"
+             data-text="continue_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
+        <p id="signedInAs" class="note" style="display:none;margin-top:8px"></p>
+      </div>
+
+      <form id="deliveryForm" novalidate style="margin-top:14px; display:none;">
+        <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:10px">
+          <input class="card" style="grid-column:span 6;padding:10px" type="text" id="fullName" placeholder="Full name *" required>
+          <input class="card" style="grid-column:span 6;padding:10px" type="tel" id="phone" placeholder="Phone *" required>
+          <input class="card" style="grid-column:span 12;padding:10px" type="text" id="address1" placeholder="Address line 1 *" required>
+          <input class="card" style="grid-column:span 12;padding:10px" type="text" id="address2" placeholder="Address line 2 (optional)">
+          <input class="card" style="grid-column:span 8;padding:10px" type="text" id="city" placeholder="City *" required>
+          <input class="card" style="grid-column:span 4;padding:10px" type="text" id="postcode" placeholder="Postcode *" required>
+          <textarea class="card" style="grid-column:span 12;padding:10px" id="notes" placeholder="Delivery notes (optional)"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button type="button" id="saveAddress" class="add">Save Address</button>
+          <span id="addressStatus" class="note"></span>
+        </div>
+      </form>
+      <p id="checkoutGuard" class="note" style="margin-top:10px">
+        Sign in and save your delivery address to enable checkout.
+      </p>
+    </section>
+
+    <section>
+      <h2>Menu</h2>
+      <div id="menu" class="menu"></div>
+      <p class="note" style="margin-top:8px">May contain allergens, nuts and gluten.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card span-6">
+        <h2>Find Us</h2>
+        <p><strong>18 Ashley Rd</strong><br>London<br>N17 9ZS</p>
+        <p class="note">Collection only</p>
+      </div>
+      <div class="card span-6 accent">
+        <h2>Stay in touch</h2>
+        <p>Instagram: <a href="https://instagram.com/babazeecreolekitchen" target="_blank" rel="noopener">@babazeecreolekitchen</a></p>
+        <p>Email: <a href="mailto:hello@babazees.co.uk">hello@babazees.co.uk</a> <span class="note">(optional)</span></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> BABA ZEE'S Creole Kitchen</div>
+      <div class="cta">
+        <a class="btn outline" href="https://wa.me/447840235463" target="_blank" rel="noopener">Reserve via WhatsApp</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="cart-fab" id="cartFab" aria-haspopup="dialog" aria-expanded="false">
+    🧺 Cart <span class="cart-badge" id="cartCount">0</span>
+  </button>
+  <div class="drawer" id="cartDrawer" role="dialog" aria-labelledby="cartTitle" aria-modal="true">
+    <header>
+      <h4 id="cartTitle">Your Order</h4>
+      <button class="add" id="clearCart" style="border-color:var(--danger);color:var(--danger)">Clear</button>
+    </header>
+    <div class="list" id="cartList">
+      <div class="empty">Your cart is empty.</div>
+    </div>
+    <footer>
+      <div class="totals">
+        <div>Subtotal</div>
+        <div id="cartSubtotal">£0.00</div>
+      </div>
+      <div class="pay-note">Payment processed by PayPal. Collection only.</div>
+      <div id="paypal-button-container"></div>
+    </footer>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=GBP&components=buttons"></script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
